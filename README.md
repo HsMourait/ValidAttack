@@ -1,69 +1,30 @@
 # ValidAttack
 
-![NeoForge](https://img.shields.io/badge/NeoForge-1.21.1-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
-![纯客户端](https://img.shields.io/badge/Side-Client--Only-blue)
+ValidAttack 的多版本源码统一维护在同一个 Git 仓库中。每个 Minecraft 版本和加载器对应一个分支，分支根目录就是可以直接构建的工程。
 
-**ValidAttack** is a lightweight Minecraft combat assist mod that features several configurations around the "valid attack" function, allowing players to more easily launch attacks adapted to Minecraft combat updates. Hopefully, this will protect your mouse and hands. Thank you.
+## 分支矩阵
 
----
+| Minecraft | 加载器 | 分支 |
+|---|---|---|
+| 1.18.2 | Forge | [mc-1.18.2-forge](../../tree/mc-1.18.2-forge) |
+| 1.18.2 | Fabric | [mc-1.18.2-fabric](../../tree/mc-1.18.2-fabric) |
+| 1.19.2 | Forge | [mc-1.19.2-forge](../../tree/mc-1.19.2-forge) |
+| 1.19.2 | Fabric | [mc-1.19.2-fabric](../../tree/mc-1.19.2-fabric) |
+| 1.20.1 | Forge | [mc-1.20.1-forge](../../tree/mc-1.20.1-forge) |
+| 1.20.1 | Fabric | [mc-1.20.1-fabric](../../tree/mc-1.20.1-fabric) |
+| 1.21.1 | NeoForge | [mc-1.21.1-neoforge](../../tree/mc-1.21.1-neoforge) |
+| 1.21.1 | Fabric | [mc-1.21.1-fabric](../../tree/mc-1.21.1-fabric) |
+| 26.1.2 | NeoForge | [mc-26.1.2-neoforge](../../tree/mc-26.1.2-neoforge) |
+| 26.1.2 | Fabric | [mc-26.1.2-fabric](../../tree/mc-26.1.2-fabric) |
 
-## Features
+## 构建
 
-### 1. Intercept Incomplete Charge Clicks
+切换到目标分支后，在仓库根目录执行该分支自带的 `gradlew.bat build`。构建产物位于 `build/libs/`。
 
-> On by Default
+Fabric 分支包含游戏内配置界面。安装 Mod Menu 后，可以从 Mods 页面打开 ValidAttack 的配置界面，也可以直接编辑 `config/valid_attack.json`。
 
-When the attack cooldown is not full, **instantly cancel your attack action**. An attack will only be launched when the charge bar reaches 100%.
+## 仓库约定
 
-### 2. Hold Attack
+`main` 只保存版本索引、迁移文档和公共说明。具体版本的源码位于对应分支根目录。迁移前的远程仓库内容保留在 `backup/pre-unified-branches` 分支。
 
-> On by Default
-
-**Hold down** the attack button (left click), and the mod will automatically launch an attack the instant the charge bar is full. No need for repeated taps; simply hold to unleash fully charged attacks at the highest frequency.
-
-### 3. Validity Check
-
-> Off by Default
-
-Used in conjunction with **Hold Attack**. When enabled, an attack will only be launched when the crosshair is pointed at a valid target.
-
-- When used alone: ​​Checks for single entities along the crosshair path.
-
-- When used with aim assist: Checks for valid targets within the entire cone scan area.
-
-### 4. Simpler Attack Logic
-
-> Off by default
-
-Simulates larger-range normal attacks found in some games.
-
-Scans for the nearest living target within a **120° cone area** in front of the player. No precise aiming is required; the module automatically selects the nearest target within the cone to attack. Its maximum check distance depends on the player's actual attack distance.
-
-### 5. Aim Assist Blacklist
-
-> Off by default
-
-Add entity registry IDs (e.g. `minecraft:villager`, `minecraft:iron_golem`) to the config, and aim assist will **skip** these entities and not auto-attack them.
-Useful for protecting villagers, your own pets, or other entities you don't want to accidentally hit.
-
----
-
-## Configuration
-
-All functions can be toggled in real-time via the in-game **Mod Configuration Interface** (Mods → ValidAttack → Config), or by directly editing `valid_attack-client.toml`:
-
-### Intercept Incomplete Charge Click
-interceptClick = true
-
-### Auto Attack with Hold
-autoAttackHold = true
-
-### Attack Only When Target Required
-requireTarget = false
-
-### Aim Assist
-aimAssist = false
-
-### Aim Assist Blacklist (entity ID list)
-aimAssistBlacklist = ["minecraft:villager", "minecraft:iron_golem"]
+详细的 Fabric 移植说明见 [`docs/README_FABRIC.md`](docs/README_FABRIC.md)，评估记录见 [`docs/FABRIC_PORT_ASSESSMENT.md`](docs/FABRIC_PORT_ASSESSMENT.md)。
