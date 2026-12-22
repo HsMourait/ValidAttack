@@ -1,0 +1,8 @@
+{
+  "valid_attack.configuration.title": "ValidAttack 配置",
+  "valid_attack.configuration.interceptClick": "拦截不满蓄力的单击",
+  "valid_attack.configuration.autoAttackHold": "按住时自动攻击",
+  "valid_attack.configuration.requireTarget": "有效性检查",
+  "valid_attack.configuration.aimAssist": "瞄准辅助",
+  "valid_attack.configuration.aimAssistBlacklist": "瞄准辅助黑名单"
+}
