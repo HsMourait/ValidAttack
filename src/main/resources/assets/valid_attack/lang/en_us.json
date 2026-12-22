@@ -1,0 +1,8 @@
+{
+  "valid_attack.configuration.title": "ValidAttack Config",
+  "valid_attack.configuration.interceptClick": "Intercept Uncharged Clicks",
+  "valid_attack.configuration.autoAttackHold": "Auto-Attack on Hold",
+  "valid_attack.configuration.requireTarget": "Require Valid Target",
+  "valid_attack.configuration.aimAssist": "Aim Assist",
+  "valid_attack.configuration.aimAssistBlacklist": "Aim Assist Blacklist"
+}
