@@ -1,0 +1,34 @@
+# Forge 1.20.1 mod metadata for ValidAttack.
+# Placeholders written as dollar-brace expressions are expanded from gradle.properties
+# by the generateModMetadata task before this file is packaged into the jar.
+
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+# ValidAttack is a pure client-side mod: skip it on dedicated servers and ignore version
+# checks for it when connecting to servers that do not have it installed.
+clientSideOnly=true
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+logoFile="validattack.png"
+authors="${mod_authors}"
+description='''${mod_description}
+使你能更方便的抓住攻击时机。'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
