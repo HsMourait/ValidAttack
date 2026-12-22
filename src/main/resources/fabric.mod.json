@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "valid_attack",
+  "version": "${version}",
+  "name": "ValidAttack",
+  "description": "Client-side attack timing helper.",
+  "authors": [
+    "HsMourait"
+  ],
+  "license": "MIT",
+  "icon": "validattack.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.hsmourait.valid_attack.ValidAttackClient"
+    ],
+    "modmenu": [
+      "com.hsmourait.valid_attack.ValidAttackModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
